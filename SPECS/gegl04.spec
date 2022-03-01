@@ -1,8 +1,8 @@
 %global apiver 0.4
 
 Name:           gegl04
-Version:        0.4.30
-Release:        5%{?dist}
+Version:        0.4.34
+Release:        1%{?dist}
 Summary:        Graph based image processing framework
 
 # The binary is under the GPL, while the libs are under LGPL.
@@ -10,6 +10,9 @@ Summary:        Graph based image processing framework
 License:        LGPLv3+
 URL:            http://www.gegl.org/
 Source0:        http://download.gimp.org/pub/gegl/%{apiver}/gegl-%{version}.tar.xz
+
+Patch0:         gegl04-openexr.patch
+Patch1:         gegl04-gtk.patch
 
 BuildRequires:  chrpath
 BuildRequires:  enscript
@@ -116,7 +119,7 @@ GEGL library.
 
 
 %build
-%meson --auto-features=auto -Ddocs=true
+%meson --auto-features=auto -Ddocs=true -Dgtk-doc=true
 %meson_build
 
 
@@ -170,6 +173,10 @@ chrpath --delete %{buildroot}%{_libdir}/gegl-%{apiver}/*.so
 
 
 %changelog
+* Wed Feb 02 2022 Josef Ridky <jridky@redhat.com> - 0.4.34-1
+- New upstream release 0.4.34 (#2045018)
+- Fix CVE-2021-45463
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 0.4.30-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
