@@ -2,7 +2,7 @@
 
 Name:           gegl04
 Version:        0.4.4
-Release:        6%{?dist}.2
+Release:        7%{?dist}
 Summary:        Graph based image processing framework
 
 # The binary is under the GPL, while the libs are under LGPL.
@@ -151,11 +151,8 @@ find %{buildroot} -name '*.la' -delete
 
 
 %changelog
-* Thu Jan 13 2022 Josef Ridky <jridky@redhat.com> - 0.4.4-6.2
-- spec bump because of build pipeline issues
-
-* Tue Jan 11 2022 Josef Ridky <jridky@redhat.com> - 0.4.4-6.1
-- Fix CVE-2021-45463 (#2035423)
+* Tue Jan 11 2022 Josef Ridky <jridky@redhat.com> - 0.4.4-7
+- Fix CVE-2021-45463 (#2035424)
 
 * Wed Oct 03 2018 Debarshi Ray <rishi@fedoraproject.org> - 0.4.4-6
 - Rebuild against new LibRaw soname
